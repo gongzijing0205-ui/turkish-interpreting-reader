@@ -222,6 +222,27 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
   background: none; text-decoration: underline; text-underline-offset: 3px;
 }
 .study-button.study-remove { color: #8a4630; font-size: 13px; }
+.study-row .study-remove { margin-top: 5px; min-height: 32px; }
+.study-undo {
+  position: sticky;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 5px 14px;
+  border: 1px solid #a9baa8;
+  border-radius: 6px;
+  background: #f2f7ef;
+  color: var(--forest);
+  font: 14px/1.5 var(--sans);
+  box-shadow: 0 2px 7px #19352818;
+}
+.study-undo span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.study-undo .study-button { flex: 0 0 auto; min-height: 34px; font-weight: 600; }
 .study-filters { gap: 14px 20px; padding: 18px 0; }
 .study-filter, .study-tick {
   display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 14px/1.5 var(--sans);
@@ -300,13 +321,19 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
   .study-selection-bar .study-primary { padding-inline: 9px; }
 }
 
-.collect-row-tools { display:flex; gap:8px; align-items:center; margin-top:3px; }
-.collect-entry { padding:4px 4px 4px 0; border:0; background:transparent; font:12px/1.4 var(--sans); color:var(--accent); cursor:pointer; }
-.collect-entry:hover { text-decoration:underline; }
+.collect-row-tools,.word-range-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px; }
+.collect-entry,.word-range-actions button { padding:4px 9px; min-height:28px; border:1px solid #c7d3c8; border-radius:5px; background:#f6f8f1; font:12px/1.4 var(--sans); color:var(--forest); cursor:pointer; }
+.collect-entry:hover,.word-range-actions button:hover { background:#e6eee4; border-color:#9fb4a2; }
+.collect-sentence[aria-pressed="true"] { background:#e3eddf; border-color:#9eb19d; }
+.collect-row-undo { padding:4px; border:0; background:none; color:var(--accent); font:12px/1.4 var(--sans); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.collect-row-feedback:empty { display:none; }
 .collect-row-feedback, .collect-feedback { color:var(--muted); font:12px/1.5 var(--sans); }
 .collect-feedback { margin:8px 0 0; }
 .collect-feedback:empty { display:none; }
 #collection-editor[hidden] { display:none !important; }
+.collect-modal-open { overflow:hidden; }
+.collect-backdrop { position:fixed; inset:0; z-index:30; display:grid; align-items:center; justify-items:center; background:#18382c57; }
+.collect-backdrop .collect-dialog { position:relative; margin:0; display:block; }
 .collect-dialog { position:fixed; width:min(520px,calc(100% - 28px)); max-height:86vh; max-height:86dvh; overflow:auto; overscroll-behavior:contain; margin:auto; padding:20px; border:1px solid #aab9ac; border-radius:10px; background:#fffef9; color:var(--text); box-shadow:0 12px 56px #172d2633; }
 .collect-dialog::backdrop { background:#18382c57; }
 .collect-head,.collect-status,.collect-tabs { display:flex; align-items:center; gap:8px; }
@@ -318,28 +345,34 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
 .collect-tabs [aria-pressed="true"] { background:var(--forest); color:white; }
 .collect-fields { margin-top:15px; }
 .collect-label { display:block; font:600 13px/1.5 var(--sans); color:var(--text); }
-.collect-which, .collect-input { display:block; width:100%; margin:5px 0 12px; padding:8px; color:var(--text); background:#fff; border:1px solid #b7c4b9; border-radius:5px; font:14px/1.55 var(--sans); }
-.collect-which { white-space:nowrap; text-overflow:ellipsis; }
+.collect-sentence-list { display:grid; gap:4px; max-height:32vh; max-height:32dvh; overflow:auto; }
+.collect-sentence-option { display:flex; align-items:baseline; gap:8px; width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:5px; background:transparent; color:var(--text); text-align:left; font:16px/1.45 var(--serif); cursor:pointer; overflow-wrap:anywhere; }
+.collect-sentence-option[aria-pressed="true"] { background:#e6eee4; border-color:#8aa18c; }
+.collect-option-number,.collect-option-saved { flex:none; font:12px/1.4 var(--sans); color:var(--accent); }
+.collect-input { display:block; width:100%; margin:5px 0 12px; padding:8px; color:var(--text); background:#fff; border:1px solid #b7c4b9; border-radius:5px; font:14px/1.55 var(--sans); }
 .collect-input { resize:vertical; min-height:54px; }
-.collect-status { flex-wrap:wrap; margin-top:9px; }
+.collect-action-caption { margin:11px 0 5px; font:600 13px/1.5 var(--sans); color:var(--text); }
+.collect-status { flex-wrap:wrap; }
+.collect-unsave { margin-left:auto; padding:6px 10px; border:1px solid #bdc9bd; border-radius:4px; background:transparent; font:13px/1.4 var(--sans); color:var(--forest); cursor:pointer; }
+.collect-unsave:hover { background:#edf1e8; }
 .collect-level { background:#eef2e9; color:var(--forest); border:1px solid #bbcbbb; }
 .collect-level:hover,.collect-level[aria-pressed="true"] { background:var(--forest); color:white; }
 .collect-preview { margin:12px 0; padding:10px 12px; background:#f2f4ee; border-inline-start:3px solid #78977a; color:var(--forest); font:18px/1.45 var(--serif); overflow-wrap:anywhere; white-space:pre-wrap; }
 .collect-meaning summary { display:list-item; font:13px/1.5 var(--sans); color:var(--accent); cursor:pointer; }
 .collect-meaning[open] summary { margin-bottom:7px; }
 .collect-word-tools { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); }
-.collect-word-tools .collect-status { margin-top:8px; }
+.word-range-actions { padding-top:10px; border-top:1px solid var(--line); justify-content:flex-start; }
 .collect-range-hint { margin:0 0 8px; font:13px/1.55 var(--sans); color:var(--muted); }
 .collect-range { padding:8px 9px; max-height:36vh; max-height:36dvh; overflow:auto; border:1px solid var(--line); border-radius:5px; font:18px/1.9 var(--serif); white-space:pre-wrap; overflow-wrap:anywhere; }
-.collect-token { display:inline; border:none; border-radius:3px; padding:1px 2px; background:transparent; color:var(--text); font:inherit; cursor:pointer; }
+.collect-token { display:inline-block; vertical-align:baseline; border:1px solid #d4ded1; border-radius:4px; margin:2px 0; padding:1px 4px; background:#f6f8f2; color:var(--text); font:inherit; line-height:1.5; cursor:pointer; touch-action:manipulation; }
 .collect-token:hover { background:#e4eadf; }
 .collect-token[aria-pressed="true"] { background:#d4e6d0; color:#123c2a; box-shadow:inset 0 -2px #658663; }
 @media(max-width:760px) {
   .collect-dialog { padding:16px; max-height:90vh; max-height:90dvh; }
-  .collect-entry { min-height:28px; }
-  .collect-input, .collect-which { font-size:16px; }
-  .collect-token { min-height:32px; }
-  .collect-level, .collect-tabs button { min-height:36px; }
+  .collect-entry,.word-range-actions button,.collect-row-undo { min-height:40px; padding-inline:11px; }
+  .collect-input { font-size:16px; }
+  .collect-token { min-height:38px; }
+  .collect-level,.collect-unsave,.collect-tabs button,.collect-sentence-option { min-height:40px; }
 }
 @media print { .collect-row-tools,.collect-word-tools,#collection-editor { display:none !important; } }
 </style>
@@ -382,7 +415,7 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
         <span class="pair-count" id="count" aria-live="polite"></span>
       </div>
     </div>
-    <p class="lookup-hint">点词查义，或点原文旁的收藏按钮，把短语和句子加入复习库。</p>
+    <p class="lookup-hint">点单词查义。每行下方都可以收藏句子或选短语。选短语时，依次点第一个词和最后一个词。</p>
     <div id="pairs"></div>
     <nav id="paging" aria-label="前后篇目"></nav>
   </main>
@@ -545,6 +578,7 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
   let position = 0;
   let revealed = false;
   let editingKey = null;
+  let lastRemoval = null;
 
   function validIdentity(item) {
     return item && kinds.has(item.kind) &&
@@ -627,12 +661,16 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
     } catch {
       failedWrites.add(key);
     }
-    if (entry) records.set(key, entry);
+    if (entry) {
+      records.set(key, entry);
+      if (lastRemoval && savedKey(lastRemoval.entry.item) !== null) lastRemoval = null;
+    }
     else {
       records.delete(key);
       selected.delete(key);
     }
     refreshCount();
+    document.dispatchEvent(new Event("studychange"));
   }
 
   function setListChinese(enabled) {
@@ -673,6 +711,28 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
   function getItem(item) {
     const record = validIdentity(item) && records.get(savedKey(item));
     return record ? {...record.item} : null;
+  }
+
+  function removeKey(key) {
+    const entry = records.get(key);
+    if (!entry) return false;
+    const review = mode === "review" && !view.hidden ? {queue: queue.slice(), position, revealed} : null;
+    lastRemoval = {key, entry, wasSelected: selected.has(key), review};
+    if (editingKey === key) editingKey = null;
+    write(key, null);
+    if (!view.hidden) render();
+    return true;
+  }
+
+  function remove(item) {
+    return validIdentity(item) ? removeKey(savedKey(item)) : false;
+  }
+
+  function isSavedLocally(item) {
+    if (!validIdentity(item)) return false;
+    const storedKey = savedKey(item);
+    if (storedKey !== null) return !failedWrites.has(storedKey);
+    return !failedWrites.has(itemKey(item)) && !failedWrites.has(itemKey(item, false));
   }
 
   function el(tag, className, text) {
@@ -795,6 +855,7 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
     meta.append(el("span", "", kinds.get(item.kind)), badge(status), sourceButton(item, key));
     body.append(meta, turkish(item));
     if (listChinese) body.append(answer(item, key));
+    body.append(button("取消收藏", "remove", "study-remove", key));
     row.append(pick, body);
     return row;
   }
@@ -853,7 +914,7 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
       rating.setAttribute("aria-pressed", String(status === value));
       buttons.append(rating);
     }
-    actions.append(buttons, button("移出复习库", "remove", "study-remove"));
+    actions.append(buttons, button("取消收藏", "remove", "study-remove", key));
     card.append(actions);
     const pages = el("div", "study-pages");
     const prev = button("← 上一条", "previous");
@@ -897,6 +958,13 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
     }
     if (mode === "review") reviewContent(fragment);
     else listContent(fragment);
+    if (lastRemoval && savedKey(lastRemoval.entry.item) === null) {
+      const notice = el("div", "study-undo");
+      const message = el("span", "", "已取消收藏 · " + lastRemoval.entry.item.tr);
+      message.setAttribute("role", "status");
+      notice.append(message, button("撤销", "undo-remove", "study-link"));
+      fragment.append(notice);
+    }
     view.replaceChildren(fragment);
     view.setAttribute("aria-labelledby", "study-title");
     if (mode === "list") selectedSummary();
@@ -916,6 +984,7 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
 
   function open() {
     mode = "list";
+    if (lastRemoval) lastRemoval.review = null;
     editingKey = null;
     queue = [];
     revealed = false;
@@ -968,6 +1037,7 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
         editingKey = null;
         queue = Array.from(selected).filter(key => records.has(key));
         if (queue.length) {
+          if (lastRemoval) lastRemoval.review = null;
           mode = "review";
           position = 0;
           revealed = false;
@@ -1022,10 +1092,29 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
         break;
       }
       case "remove":
-        write(queue[position], null);
-        render();
-        focusOn(mode === "review" ? '[data-study-action="reveal"]' : "#study-title");
+        if (removeKey(control.dataset.studyKey)) focusOn('[data-study-action="undo-remove"]');
         break;
+      case "undo-remove": {
+        if (!lastRemoval) break;
+        const {key, entry, wasSelected, review} = lastRemoval;
+        lastRemoval = null;
+        if (savedKey(entry.item) === null) {
+          write(key, entry);
+          if (wasSelected) selected.add(key);
+          if (review) {
+            mode = "review";
+            queue = review.queue;
+            position = review.position;
+            revealed = review.revealed;
+          }
+        }
+        render();
+        const restored = Array.from(view.querySelectorAll('[data-study-action="remove"]'))
+          .find(node => node.dataset.studyKey === key);
+        if (restored) restored.focus({preventScroll: true});
+        else focusOn(mode === "review" ? '[data-study-action="reveal"]' : "#study-title");
+        break;
+      }
     }
   });
 
@@ -1033,6 +1122,7 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
     if (event.key === listChinesePref) {
       if (!failedWrites.has(listChinesePref)) listChinese = event.newValue !== "false";
     } else if (event.key === null) {
+      lastRemoval = null;
       if (!failedWrites.has(listChinesePref)) listChinese = true;
       for (const key of records.keys()) {
         if (failedWrites.has(key)) continue;
@@ -1043,13 +1133,15 @@ body[data-zh="hidden"] #pairs .zh {display:none;}
       const key = event.key.slice(prefix.length);
       if (failedWrites.has(key)) return;
       readRecord(key, event.newValue);
+      if (lastRemoval && savedKey(lastRemoval.entry.item) !== null) lastRemoval = null;
     } else return;
     refreshCount();
+    if (event.key !== listChinesePref) document.dispatchEvent(new Event("studychange"));
     if (!view.hidden) render();
   });
 
   refreshCount();
-  return { save, getStatus, getItem, open, isSavedLocally: item => !failedWrites.has(savedKey(item)) };
+  return { save, remove, getStatus, getItem, open, isSavedLocally };
 }
 
 function createPhraseGloss(dictionary) {
@@ -1588,15 +1680,25 @@ function createPhraseGloss(dictionary) {
   };
 }
 
-function createCollector({study, getCurrentVideo, getMode, getDictionary, translateSelection}) {
+function createCollector({study, getCurrentVideo, getMode, getDictionary, translateSelection, dismissWord}) {
   const host = document.getElementById("collection-editor");
   const card = document.getElementById("word-card");
   const statusNames = {unknown:"不会", shaky:"不熟悉", mastered:"已掌握"};
   const wordPattern = /\p{L}+\d+(?:['’]\p{L}+)?|\d+(?:[,.]\d+)*(?:['’]\p{L}+)?|\p{L}+(?:['’]\p{L}+)*/gu;
   const normalize = text => (text.match(wordPattern) || []).map(w => w.normalize("NFC").toLocaleLowerCase("tr").replaceAll("’", "'")).join(" ");
+  const rowActions = new Map();
   let dialog = null;
   let opener = null;
   let wordTools = null;
+  let refreshWord = null;
+  let refreshDialog = null;
+  let fallbackModal = false;
+
+  document.addEventListener("studychange", () => {
+    rowActions.forEach(actions => actions.refresh());
+    refreshWord?.();
+    refreshDialog?.();
+  });
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -1624,13 +1726,20 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
     for (let i = 0; i < video.sentences.length; i++) {
       const s = video.sentences[i];
       if (s.b > index || (s.end ?? s.b) < index) continue;
-      const start = unit.t.indexOf(s.t, cursor);
-      if (start >= 0) {
-        cursor = start + s.t.length;
-        if (offset < start || offset + part.length > cursor) continue;
-      } else if (!s.t.includes(unit.t) || !s.t.includes(part)) {
-        continue;
+      let start = unit.t.indexOf(s.t, cursor);
+      let finish = start + s.t.length;
+      if (s.end > s.b) {
+        // Locate this sentence in the joined transcript, then clip its span to the current block.
+        const blocks = video.blocks.slice(s.b, s.end + 1).map(block => block.t);
+        const sentenceStart = blocks.join(" ").indexOf(s.t);
+        if (sentenceStart < 0) continue;
+        const blockStart = blocks.slice(0, index - s.b).reduce((n, t) => n + t.length + 1, 0);
+        start = Math.max(0, sentenceStart - blockStart);
+        finish = Math.min(unit.t.length, sentenceStart + s.t.length - blockStart);
       }
+      if (start < 0) continue;
+      cursor = finish;
+      if (offset < start || offset + part.length > finish) continue;
       return {block:s.b, sentenceIndex:i, contextTr:s.t, contextZh:s.z};
     }
     return {block:index, sentenceIndex:null, contextTr:unit.t, contextZh:unit.z};
@@ -1642,6 +1751,14 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
       time:video.blocks[source.block]?.time || "",
     };
     if (kind === "word") item.sense = zh;
+    // Older paragraph selections in a sentence spanning blocks used the displayed block as their key.
+    if (kind !== "sentence" && video.sentences[source.sentenceIndex]?.end > source.block && !study.getStatus(item)) {
+      const end = video.sentences[source.sentenceIndex].end;
+      for (let block = source.block + 1; block <= end; block++) {
+        const legacy = {...item, block, time:video.blocks[block].time};
+        if (study.getStatus(legacy)) return legacy;
+      }
+    }
     return item;
   }
 
@@ -1652,16 +1769,41 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
 
   function dismiss(restore = true) {
     if (!dialog) return;
-    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    if (!fallbackModal && typeof dialog.close === "function" && dialog.open) dialog.close();
     host.replaceChildren();
     host.hidden = true;
+    host.classList.remove("collect-backdrop");
+    document.body.classList.remove("collect-modal-open");
     dialog = null;
+    refreshDialog = null;
+    fallbackModal = false;
     if (restore && opener?.isConnected) opener.focus({preventScroll:true});
     opener = null;
   }
 
+  host.addEventListener("click", event => {
+    if (fallbackModal && event.target === host) dismiss();
+  });
+  host.addEventListener("keydown", event => {
+    if (!fallbackModal) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dismiss();
+    } else if (event.key === "Tab") {
+      const controls = Array.from(dialog.querySelectorAll("button, textarea, summary, select"))
+        .filter(control => !control.disabled && control.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      const next = event.shiftKey ? last : first;
+      if (next && document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        next.focus();
+      }
+    }
+  });
+
   function editor(trigger) {
     dismiss(false);
+    dismissWord();
     opener = trigger;
     dialog = el("dialog", "collect-dialog");
     dialog.setAttribute("aria-labelledby", "collect-heading");
@@ -1681,14 +1823,24 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
     });
-    dialog.showModal();
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      fallbackModal = true;
+      dialog.setAttribute("open", "");
+      dialog.setAttribute("role", "dialog");
+      dialog.setAttribute("aria-modal", "true");
+      host.classList.add("collect-backdrop");
+      document.body.classList.add("collect-modal-open");
+      close.focus({preventScroll:true});
+    }
     return dialog;
   }
 
-  function renderActions(box, item, onSave, word = false) {
+  function renderActions(box, item, onChange, word = false) {
     const saved = study.getItem?.(item);
     const initial = saved ? saved.zh : item.zh;
-    const closed = word || (document.body.dataset.zh === "hidden" && item.kind === "sentence");
+    const closed = word || (document.body.dataset.zh === "hidden" && !!initial);
     const meaning = el(closed ? "details" : "div", "collect-meaning");
     if (closed) meaning.append(el("summary", "", word ? "编辑中文释义" : "查看或编辑中文释义"));
     const label = el("label", "collect-label", "中文释义");
@@ -1703,22 +1855,37 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
     const buttons = el("div", "collect-status");
     buttons.setAttribute("role", "group");
     buttons.setAttribute("aria-label", "标记熟悉度并保存");
-    function sync(status) {
-      Array.from(buttons.children).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.status === status)));
-      feedback.textContent = status ? ((study.isSavedLocally?.(item) === false ? "仅本次有效 · " : "已收藏 · ") + statusNames[status]) : (!initial ? "此条暂无中文释义，可先收藏。" : "");
+    const caption = el("p", "collect-action-caption");
+    const unsave = button("collect-unsave", "取消收藏", () => {
+      if (!study.remove(item)) { sync(); return; }
+      const persisted = study.isSavedLocally(item);
+      feedback.textContent = persisted ? "已取消收藏。" : "本次已取消，浏览器未能保存更改。";
+      if (onChange) onChange(item, null, persisted);
+      else buttons.querySelector("[data-status]").focus({preventScroll:true});
+    });
+    function sync() {
+      const status = study.getStatus(item);
+      for (const b of buttons.querySelectorAll("[data-status]"))
+        b.setAttribute("aria-pressed", String(b.dataset.status === status));
+      unsave.hidden = !status;
+      caption.textContent = status ? "修改熟悉度" : "标记并加入复习库";
+      feedback.textContent = status ? ((study.isSavedLocally(item) ? "已收藏 · " : "仅本次有效 · ") + statusNames[status]) : (!initial ? "此条暂无中文释义，可先收藏。" : "");
     }
     for (const status of ["unknown", "shaky"]) {
       const action = button("collect-level", statusNames[status], () => {
         const result = study.save({...item, zh:input.value.trim()}, status);
         if (!result) { feedback.textContent = "未能保存，请重试。"; return; }
-        sync(result);
-        if (onSave) onSave(result, study.isSavedLocally?.(item) !== false);
+        sync();
+        if (onChange) onChange(item, result, study.isSavedLocally(item));
       });
       action.dataset.status = status;
       buttons.append(action);
     }
-    sync(study.getStatus(item));
-    box.append(meaning, buttons, feedback);
+    buttons.append(unsave);
+    sync();
+    if (word) refreshWord = sync;
+    else refreshDialog = sync;
+    box.append(meaning, caption, buttons, feedback);
   }
 
   function showWord(target, lemma, meaning) {
@@ -1738,6 +1905,17 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
     const item = makeItem("word", tr, meaning, video, source, lemma);
     wordTools = el("div", "collect-word-tools");
     renderActions(wordTools, item, null, true);
+    if (row) {
+      const shortcuts = el("div", "word-range-actions");
+      const actions = rowActions.get(row);
+      const sentence = button("word-save-sentence", "收藏所在句", () =>
+        actions.open("sentence", target, {sentenceIndex:source.sentenceIndex}));
+      const phrase = button("word-pick-phrase", "从此词选短语", () =>
+        actions.open("phrase", target, {startOffset:offset}));
+      for (const control of [sentence, phrase]) control.setAttribute("aria-haspopup", "dialog");
+      shortcuts.append(sentence, phrase);
+      wordTools.append(shortcuts);
+    }
     card.append(wordTools);
   }
 
@@ -1760,36 +1938,75 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
     row.dataset.index = index;
     const notice = el("span", "collect-row-feedback");
     notice.setAttribute("role", "status");
+    const whole = mode === "s" ? sentenceItem(video, index) : null;
     let selectionOnPress = null;
-    const trigger = button("collect-entry", "收藏…", () => {
+    let lastItem = null;
+    const sentence = button("collect-entry collect-sentence", "", () => {
+      if (whole && study.getStatus(whole)) {
+        study.remove(whole);
+        changed(whole, null, study.isSavedLocally(whole));
+      } else open("sentence", sentence);
+    });
+    const phrase = button("collect-entry collect-phrase", "选短语", () => {
       const selection = selectedText(row) || selectionOnPress;
       selectionOnPress = null;
-      openRow(trigger, video, mode, index, selection, (status, persisted) => {
-        notice.textContent = (persisted ? "已收藏 · " : "仅本次有效 · ") + statusNames[status];
+      open("phrase", phrase, {selection});
+    });
+    phrase.setAttribute("aria-haspopup", "dialog");
+    phrase.addEventListener("pointerdown", () => { selectionOnPress = selectedText(row); });
+    phrase.addEventListener("pointercancel", () => { selectionOnPress = null; });
+    const undo = button("collect-row-undo", "取消收藏", () => {
+      const item = lastItem;
+      if (item && study.remove(item)) {
+        changed(item, null, study.isSavedLocally(item));
+        phrase.focus({preventScroll:true});
+      }
+    });
+    function refresh() {
+      const saved = whole && study.getStatus(whole);
+      sentence.textContent = whole ? (saved ? "取消整句收藏" : "收藏整句") : "选择句子";
+      if (saved) sentence.removeAttribute("aria-haspopup");
+      else sentence.setAttribute("aria-haspopup", "dialog");
+      if (whole) sentence.setAttribute("aria-pressed", String(!!saved));
+      if (lastItem && !study.getStatus(lastItem)) {
+        lastItem = null;
+        notice.textContent = "";
+      }
+      undo.hidden = !lastItem || (!!whole && lastItem.kind === "sentence");
+    }
+    function changed(item, status, persisted) {
+      lastItem = status ? item : null;
+      const kind = {word:"单词", phrase:"短语", sentence:"整句"}[item.kind];
+      notice.textContent = status ? "已收藏" + kind + " · " + statusNames[status] : "已取消" + kind + "收藏";
+      if (!persisted) notice.textContent += "（仅本次有效）";
+      refresh();
+    }
+    function open(kind, trigger, options = {}) {
+      openRow(trigger, row, video, mode, index, kind, options, (item, status, persisted) => {
+        changed(item, status, persisted);
         dismiss();
       });
-    });
-    trigger.title = "收藏句子或选取连续词组";
-    trigger.setAttribute("aria-label", mode === "s" ? "收藏句子或选取词组" : "收藏本段中的句子或词组");
-    trigger.setAttribute("aria-haspopup", "dialog");
-    trigger.addEventListener("pointerdown", () => { selectionOnPress = selectedText(row); });
-    trigger.addEventListener("pointercancel", () => { selectionOnPress = null; });
+    }
+    rowActions.set(row, {open, refresh});
+    refresh();
     const tools = el("div", "collect-row-tools");
-    tools.append(trigger, notice);
+    tools.append(sentence, phrase, notice, undo);
     row.querySelector(".spoken").append(tools);
   }
 
-  function openRow(trigger, video, mode, index, selection, onSave) {
+  function openRow(trigger, row, video, mode, index, kind, options, onChange) {
     const panel = editor(trigger);
     const unit = mode === "s" ? video.sentences[index] : video.blocks[index];
+    let {selection, startOffset, sentenceIndex} = options;
     const sentences = [];
     video.sentences.forEach((s, i) => {
       if (mode === "s" ? i === index : s.b <= index && index <= (s.end ?? s.b)) sentences.push(i);
     });
     const tabs = el("div", "collect-tabs");
     const fields = el("div", "collect-fields");
-    const bySentence = button("", "收藏句子", () => show("sentence"));
-    const byRange = button("", "选取词组", () => show("phrase"));
+    const bySentence = button("", "整句", () => show("sentence"));
+    const byRange = button("", "短语", () => show("phrase"));
+    bySentence.disabled = !sentences.length;
     tabs.append(bySentence, byRange);
     panel.append(tabs, fields);
 
@@ -1797,7 +2014,7 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
       const text = el("p", "collect-preview", item.tr);
       text.lang = "tr";
       box.replaceChildren(text);
-      renderActions(box, item, onSave);
+      renderActions(box, item, onChange);
     }
 
     function reviewRange(box, tr, offset) {
@@ -1808,7 +2025,7 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
       if (full !== undefined) { review(box, sentenceItem(video, full)); return; }
       const single = Array.from(unit.t.matchAll(wordPattern)).findIndex(match => match.index === offset && match[0] === tr);
       if (single >= 0) {
-        const token = trigger.closest(".pair").querySelectorAll(".tr .word")[single];
+        const token = row.querySelectorAll(".tr .word")[single];
         const dictionary = getDictionary?.();
         const sense = dictionary?.phrases?.[token?.dataset.sense];
         const entry = dictionary?.entries?.[token?.dataset.key];
@@ -1823,21 +2040,33 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
 
     function chooseSentence() {
       const reviewArea = el("div", "collect-review");
+      const selected = sentences.includes(sentenceIndex) ? sentenceIndex : sentences[0];
       if (sentences.length > 1) {
-        const label = el("label", "collect-label", "选择本段中的句子");
-        const select = el("select", "collect-which");
-        select.lang = "tr";
+        const label = el("p", "collect-label", "选择本段中的一句");
+        label.id = "collect-sentence-label";
+        const list = el("div", "collect-sentence-list");
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-labelledby", label.id);
         sentences.forEach((i, n) => {
-          const option = el("option", "", (n + 1) + ". " + video.sentences[i].t);
-          option.value = i;
-          select.append(option);
+          const item = sentenceItem(video, i);
+          const option = button("collect-sentence-option", "", () => {
+            sentenceIndex = i;
+            for (const choice of list.children)
+              choice.setAttribute("aria-pressed", String(choice === option));
+            review(reviewArea, item);
+          });
+          option.setAttribute("aria-pressed", String(i === selected));
+          const number = el("span", "collect-option-number", String(n + 1));
+          const line = el("span", "", item.tr);
+          line.lang = "tr";
+          option.append(number, line);
+          if (study.getStatus(item)) option.append(el("span", "collect-option-saved", "已收藏"));
+          list.append(option);
         });
-        select.addEventListener("change", () => review(reviewArea, sentenceItem(video, Number(select.value))));
-        label.append(select);
-        fields.append(label);
+        fields.append(label, list);
       }
       fields.append(reviewArea);
-      if (sentences.length) review(reviewArea, sentenceItem(video, sentences[0]));
+      if (selected !== undefined) review(reviewArea, sentenceItem(video, selected));
     }
 
     function chooseRange() {
@@ -1851,23 +2080,28 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
       let complete = false;
       let end = 0;
       const choices = [];
+      function chooseStart(i) {
+        from = i;
+        complete = false;
+        refreshDialog = null;
+        reviewArea.replaceChildren();
+        choices.forEach((token, j) => token.setAttribute("aria-pressed", String(i === j)));
+        hint.textContent = "已选「" + parts[i][0] + "」作起点，再点短语的末词。";
+      }
+      function chooseEnd(i) {
+        const first = Math.min(i, from), last = Math.max(i, from);
+        const start = parts[first].index, finish = parts[last].index + parts[last][0].length;
+        choices.forEach((token, j) => token.setAttribute("aria-pressed", String(j >= first && j <= last)));
+        complete = true;
+        hint.textContent = "范围已选好，可在下方收藏。点一个词可以重新选。";
+        reviewRange(reviewArea, unit.t.slice(start, finish), start);
+      }
       parts.forEach((part, i) => {
         text.append(unit.t.slice(end, part.index));
         end = part.index + part[0].length;
         const control = button("collect-token", part[0], () => {
-          if (complete) { from = null; complete = false; reviewArea.replaceChildren(); }
-          if (from === null) {
-            from = i;
-            choices.forEach((token, j) => token.setAttribute("aria-pressed", String(i === j)));
-            hint.textContent = "起始词已选，再点最后一个词。";
-            return;
-          }
-          const first = Math.min(i, from), last = Math.max(i, from);
-          const start = parts[first].index, finish = parts[last].index + parts[last][0].length;
-          choices.forEach((token, j) => token.setAttribute("aria-pressed", String(j >= first && j <= last)));
-          complete = true;
-          hint.textContent = "已选好范围。点其他词可重选。";
-          reviewRange(reviewArea, unit.t.slice(start, finish), start);
+          if (complete || from === null) chooseStart(i);
+          else chooseEnd(i);
         });
         control.setAttribute("aria-pressed", "false");
         choices.push(control);
@@ -1882,23 +2116,35 @@ function createCollector({study, getCurrentVideo, getMode, getDictionary, transl
         hint.textContent = "已载入划选的原文。点其他词可重选。";
         reviewRange(reviewArea, selection.text, selection.offset);
         selection = null;
+      } else if (Number.isInteger(startOffset)) {
+        const start = parts.findIndex(part => part.index === startOffset);
+        if (start >= 0) {
+          chooseStart(start);
+          const r = choices[start].getBoundingClientRect(), area = text.getBoundingClientRect();
+          if (r.top < area.top || r.bottom > area.bottom)
+            text.scrollTop += r.top - area.top - area.height / 2;
+        }
+        startOffset = null;
       }
     }
 
     function show(kind) {
+      refreshDialog = null;
       bySentence.setAttribute("aria-pressed", String(kind === "sentence"));
       byRange.setAttribute("aria-pressed", String(kind === "phrase"));
       fields.replaceChildren();
       if (kind === "sentence") chooseSentence();
       else chooseRange();
     }
-    show(selection || !sentences.length ? "phrase" : "sentence");
+    show(sentences.length ? kind : "phrase");
   }
 
   function reset() {
     dismiss(false);
     wordTools?.remove();
     wordTools = null;
+    refreshWord = null;
+    rowActions.clear();
   }
   return {showWord, decorateRow, reset};
 }
@@ -2040,7 +2286,8 @@ function createWordLookup({dictionary, onWord}) {
   const study = createStudyLibrary({onJump: returnToSource, onClose: closeStudy});
   const collector = createCollector({
     study, getCurrentVideo: () => active?.video, getMode: () => active?.mode,
-    getDictionary: () => dictionary, translateSelection: createPhraseGloss(dictionary)
+    getDictionary: () => dictionary, translateSelection: createPhraseGloss(dictionary),
+    dismissWord: () => lookup.dismiss()
   });
   const lookup = createWordLookup({dictionary, onWord: collector.showWord});
   const showZh = get("toggle-zh");
